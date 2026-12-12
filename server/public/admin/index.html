@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Back office — ALYSTORETECH</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body { background: #eef1f6; }
+    .admin { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+    .side { background: var(--navy); color: #fff; padding: 20px 14px; position: sticky; top: 0; height: 100vh; }
+    .side .logo { color: #fff; font-size: 17px; margin-bottom: 26px; }
+    .side button { display: block; width: 100%; text-align: left; background: none; border: 0; color: #c9d2e3; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 2px; }
+    .side button.active, .side button:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .side .count { float: right; background: var(--amber); color: var(--navy); border-radius: 999px; padding: 0 7px; font-size: 12px; }
+    .content { padding: 26px 32px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .kpi .v { font-size: 26px; font-weight: 800; color: var(--navy); }
+    .kpi .l { color: var(--muted); font-size: 14px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .modal { position: fixed; inset: 0; background: rgba(20,33,61,.45); display: grid; place-items: center; z-index: 40; padding: 20px; }
+    .modal .panel { width: min(820px, 100%); max-height: 92vh; overflow: auto; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+    td.row-actions { display: table-cell; }
+    td.row-actions > * + * { margin-left: 6px; }
+    /* Impression d'une commande ouverte : seule la fenêtre de détail (facture) est imprimée. */
+    @media print {
+      body:has(.modal) > :not(.modal) { display: none !important; }
+      .modal { position: static; background: none; padding: 0; display: block; }
+      .modal .panel { width: auto; max-height: none; overflow: visible; box-shadow: none; border: 0; }
+      .modal .no-print, .modal [data-close] { display: none !important; }
+    }
+    /* Écrans de gestion */
+    .page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .page-head h1 { margin: 0; }
+    .toolbar-a { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toolbar-a .input { flex: 1; min-width: 220px; }
+    .toolbar-a select { width: auto; }
+    .btn-danger { background: transparent; color: var(--err); border: 1.5px solid #e6b3ad; box-shadow: 0 3px 0 rgba(192,57,43,.25); }
+    .btn-danger:hover { background: #fdecea; }
+    .stock-in { width: 78px; padding: 6px 8px; }
+    .stock-in.is-warn { border-color: var(--warn); background: #fff8e6; }
+    .stock-in.is-err { border-color: var(--err); background: #fdecea; }
+    tr[hidden] { display: none; }
+    .settings { display: grid; gap: 16px; max-width: 980px; }
+    .settings h2 { margin-top: 0; font-size: 18px; }
+    .settings .field small { display: block; margin-top: 4px; font-size: 12px; }
+    .page-edit { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+    .page-edit summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+    .page-edit[open] summary { margin-bottom: 10px; }
+    .save-bar { position: sticky; bottom: 0; background: linear-gradient(transparent, #eef1f6 35%); padding: 18px 0 14px; }
+    /* Photos */
+    .photos { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; background: #fafbfd; }
+    .photos h3 { margin: 0 0 10px; font-size: 16px; }
+    .photos.busy { opacity: .6; pointer-events: none; }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .thumbs figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; display: block; }
+    .thumbs figcaption { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; font-size: 12px; align-items: flex-start; }
+    .link-btn.danger { color: var(--err); }
+    .upload-btn { cursor: pointer; margin-right: 8px; }
+    .cat-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; display: block; }
+    .cat-preview { max-width: 100%; max-height: 260px; border-radius: 10px; display: block; margin-bottom: 12px; }
+    /* Tableau de bord */
+    .dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .dash-head h1 { margin: 0 0 2px; }
+    .dash-head .muted::first-letter { text-transform: uppercase; }
+    .quick { display: flex; gap: 8px; flex-wrap: wrap; }
+    .todo { margin-bottom: 16px; }
+    .todo h3 { margin: 0 0 10px; }
+    .todo-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .todo-item { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #f0d9a8; background: #fff8e6; color: var(--navy); border-radius: 10px; padding: 9px 12px; cursor: pointer; font: inherit; }
+    .todo-item:hover, .todo-item:focus-visible { border-color: var(--amber); background: #fff1cc; }
+    .todo-item strong { font-size: 17px; }
+    .todo-item .arrow { color: var(--muted); margin-left: 2px; }
+    .kpi .l { margin-bottom: 2px; }
+    .kpi .d { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .kpi .up { color: var(--ok); font-weight: 700; }
+    .kpi .down { color: var(--err); font-weight: 700; }
+    .chart-panel { margin-bottom: 16px; }
+    .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .chart-head h3 { margin: 0; }
+    .chart-head p { margin: 2px 0 0; font-size: 13px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .seg button { border: 0; background: #fff; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; color: var(--muted); }
+    .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; font-weight: 700; }
+    .chart { position: relative; margin-top: 12px; }
+    .chart svg { display: block; overflow: visible; }
+    .chart .bar { fill: #257de0; }
+    .chart .grid { stroke: #e8eaee; stroke-width: 1; }
+    .chart .yt, .chart .xt { fill: #666; font-size: 11px; }
+    .chart .hit { fill: transparent; cursor: default; outline: none; }
+    .chart .hit.on { fill: rgba(20,33,61,.05); }
+    .chart .tip { position: absolute; pointer-events: none; background: var(--navy); color: #fff; padding: 7px 10px; border-radius: 8px; font-size: 13px; line-height: 1.35; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(20,33,61,.5); }
+    .chart .tip span { color: #c9d2e3; }
+    .chart-table { margin-top: 10px; font-size: 14px; }
+    .chart-table summary { cursor: pointer; color: var(--navy-2); }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover td { background: #f6f8fb; }
+    @media (max-width: 900px) {
+      .admin { grid-template-columns: 1fr; }
+      .side { position: sticky; top: 0; z-index: 20; height: auto; display: flex; gap: 4px; overflow-x: auto; padding: 10px; align-items: center; scrollbar-width: none; }
+      .side::-webkit-scrollbar { display: none; }
+      .side .logo { margin: 0 8px 0 0; flex: none; }
+      .side button { width: auto; white-space: nowrap; margin: 0; flex: none; }
+      .side .count { float: none; margin-left: 6px; }
+      .side hr { display: none; }
+      .kpis, .two { grid-template-columns: 1fr 1fr; }
+      .content { padding: 16px; }
+    }
+    @media (max-width: 560px) { .kpis, .two { grid-template-columns: 1fr; } body { padding-bottom: 0; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

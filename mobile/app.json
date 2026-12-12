@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "ALYSTORETECH",
+    "slug": "alystoretech",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alystoretech.app"
+    },
+    "android": {
+      "package": "com.alystoretech.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#E2E4E8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "ALYSTORETECH utilise la caméra pour scanner le QR code ou le code-barres de votre appareil et ouvrir sa fiche.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ]
+    ]
+  }
+}

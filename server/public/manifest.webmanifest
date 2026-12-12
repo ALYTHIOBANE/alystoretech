@@ -1,0 +1,23 @@
+{
+  "name": "ALYSTORETECH",
+  "short_name": "ALYSTORETECH",
+  "description": "Ordinateurs, tablettes, iPad et accessoires au Sénégal",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#14213d",
+  "icons": [
+    {
+      "src": "/img/icone-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

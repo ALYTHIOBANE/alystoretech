@@ -1,0 +1,25 @@
+{
+  "name": "alystoretech-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API, boutique web et back office d'ALYSTORETECH",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "seed": "node --env-file-if-exists=.env src/seed.js --reset",
+    "test": "node --test test/",
+    "admin": "node --env-file-if-exists=.env src/make-admin.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  }
+}

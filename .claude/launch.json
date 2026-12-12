@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "alystoretech",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["--env-file-if-exists=server/.env", "server/src/server.js"],
+      "port": 4000
+    },
+    {
+      "name": "alystoretech-mobile-web",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["mobile/node_modules/expo/bin/cli", "start", "--web", "--port", "8081", "mobile"],
+      "port": 8081
+    }
+  ]
+}

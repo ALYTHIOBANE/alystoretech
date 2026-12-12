@@ -1,0 +1,14 @@
+node_modules/
+.env
+server/data/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+*.log
+.DS_Store
+# Réglages locaux de Claude Code et fichiers de base de données (données clients : jamais sur GitHub)
+.claude/settings.local.json
+*.db
+*.db-shm
+*.db-wal
+mobile/.metro-health-check*
